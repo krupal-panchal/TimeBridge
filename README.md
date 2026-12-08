@@ -43,7 +43,7 @@ The page reads these URL parameters:
 | `date` | `2026-12-08` | Date, as YYYY-MM-DD (optional) |
 | `time` | `14:30` | Time, 24-hour HH:MM (optional) |
 
-Example: `https://YOUR-DOMAIN.com/?from=America/Los_Angeles&to=Asia/Kolkata&time=09:00`
+Example: `https://timebridgezone.netlify.app/?from=America/Los_Angeles&to=Asia/Kolkata&time=09:00`
 
 When a visitor changes the zones, the address bar updates to match, so they can copy the link from there. The last zones used are also saved in the browser (`localStorage`).
 
@@ -51,10 +51,12 @@ When a visitor changes the zones, the address bar updates to match, so they can 
 
 Upload `index.html`, `robots.txt` and `sitemap.xml` to the root of any static host, such as Netlify, Vercel, Cloudflare Pages, GitHub Pages or ordinary web hosting. Serve the site over HTTPS.
 
-**Before you upload,** replace every `https://YOUR-DOMAIN.com/` with your real domain. To list each place it appears:
+**Live site:** https://timebridgezone.netlify.app/ (hosted on Netlify)
+
+If the domain changes, for example to a custom domain, replace the address everywhere it appears:
 
 ```bash
-grep -rn "YOUR-DOMAIN.com" .
+grep -rn "timebridgezone.netlify.app" .
 ```
 
 It appears in the canonical link, the Open Graph tags and the structured data in `index.html`, and in `robots.txt` and `sitemap.xml`.
@@ -84,3 +86,9 @@ Conversions use the browser's built-in `Intl.DateTimeFormat`, which reads the IA
 ## Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari. The full list of zones comes from `Intl.supportedValuesOf('timeZone')`. Browsers without that feature still show the popular zones. JavaScript must be turned on.
+
+## Author
+
+Crafted with ❤️ by **[Krupal Panchal](https://krupalpanchal.in/)**.
+
+© 2026 TimeBridge. All rights reserved.
