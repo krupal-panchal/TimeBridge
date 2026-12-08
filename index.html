@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Zone Converter – EST, PST, GMT to IST & World Time | TimeBridge</title>
+<meta name="description" content="Free time zone converter. Convert EST, PST, CST, GMT, UTC and any world time to IST (India Standard Time) or any zone. Exact daylight saving, time difference and shared work hours.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#00463c">
+<!-- Replace https://YOUR-DOMAIN.com/ with your real address in this file, robots.txt and sitemap.xml -->
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300463c'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e6f5c8' stroke-width='2.5'/%3E%3Cpath d='M16 10v6l4 3' fill='none' stroke='%23ff6f59' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TimeBridge">
+<meta property="og:title" content="Time Zone Converter – EST, PST, GMT to IST & World Time">
+<meta property="og:description" content="Convert any time to India Standard Time or any time zone. Exact daylight saving, time difference and shared work hours.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Time Zone Converter – EST, PST, GMT to IST & World Time">
+<meta name="twitter:description" content="Convert any time to India Standard Time or any time zone, with exact daylight saving.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"TimeBridge Time Zone Converter","url":"https://YOUR-DOMAIN.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert EST, PST, CST, GMT, UTC and any world time zone to IST (India Standard Time) or any other zone, with exact daylight saving, time difference and shared work hours.","featureList":["Convert any time zone to any time zone","EST, PST, CST, GMT and UTC to IST","Exact daylight saving for any date","Time difference between two cities","Shared 9 AM to 6 PM work hours","24-hour day and night timeline"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the time difference between EST and IST?","acceptedAnswer":{"@type":"Answer","text":"India Standard Time (IST, UTC+05:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC−05:00). When New York is on daylight saving (EDT, UTC−04:00, roughly March to November), IST is 9 hours 30 minutes ahead."}},
+{"@type":"Question","name":"What is the time difference between PST and IST?","acceptedAnswer":{"@type":"Answer","text":"IST is 13 hours 30 minutes ahead of Pacific Standard Time (PST, UTC−08:00), and 12 hours 30 minutes ahead of Pacific Daylight Time (PDT, UTC−07:00)."}},
+{"@type":"Question","name":"What is the time difference between GMT and IST?","acceptedAnswer":{"@type":"Answer","text":"IST is 5 hours 30 minutes ahead of GMT and UTC. When the UK is on British Summer Time (BST, UTC+01:00), IST is 4 hours 30 minutes ahead of London."}},
+{"@type":"Question","name":"Does India use daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"No. India stays on IST (UTC+05:30) all year, so the gap to countries that use daylight saving, such as the US, UK and Europe, changes by one hour twice a year."}},
+{"@type":"Question","name":"How do I convert time between two time zones?","acceptedAnswer":{"@type":"Answer","text":"Choose the From time zone, the date and the time, then choose the To time zone. TimeBridge shows the converted time, whether it falls on the next or previous day, the time difference and the daylight-saving rules for that exact date."}}
+]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and exact
+   IDEA a pilot's dual-time ribbon: two clocks laid flat, one above the other
+   PICTURE the converted time drawn huge, plus a 24-hour day/night ribbon for both zones with a draggable marker
+   COLOUR deep green #00463c band, lime-white #e6f5c8 result, coral #ff6f59 marker and warnings; white below
+   TYPE Inter Tight 700 for figures and titles + Inter for text
+   LAYOUT laptop: From | swap | To in one row, ribbon full width under it; phone: From, swap, To, ribbon stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1513);--ink:light-dark(#0f1f1b,#e6efeb);--mute:light-dark(#566863,#9fb4ad);--line:light-dark(#dde5e2,#22332f);--card:light-dark(#f5f8f6,#11201c);--band:light-dark(#00463c,#062e28);--lime:#e6f5c8;--deep:#00261f;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+h1{font-size:clamp(32px,4vw,44px);margin:0}
+.head p{margin:0;color:#cfe3dc;max-width:46ch}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:16px;align-items:stretch}
+.pane{border-radius:18px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:14px}
+.from{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.to{background:var(--lime);color:var(--deep)}
+.lbl{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.from .lbl{color:#cfe3dc}
+.to .lbl{color:#2d5148}
+select,input,button{font:inherit;font-size:16px}
+select,input[type=date]{width:100%;min-height:46px;border-radius:10px;padding:8px 12px}
+.from select,.from input{background:rgba(0,0,0,.22);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.to select{background:#fff;color:var(--deep);border:1px solid #b9d39a}
+option,optgroup{color:#0f1f1b;background:#fff}
+input[type=date]{color-scheme:dark}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>div{flex:1 1 140px}
+.time{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.time select{width:auto;min-width:76px;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;font-weight:700}
+.colon{font-size:22px;font-weight:700}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:10px;overflow:hidden}
+.seg button{min-height:46px;min-width:54px;border:0;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.btn:hover,.seg button:hover{background:rgba(255,255,255,.12)}
+.seg button[aria-pressed=true]:hover{background:var(--lime)}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.zinfo{font-size:14px;color:#cfe3dc;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-size:14px;cursor:pointer}
+.chips button:hover{background:rgba(255,255,255,.12)}
+.chips button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.swap{align-self:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;display:grid;place-items:center}
+.swap:hover{filter:brightness(1.07)}
+.swap svg{width:24px;height:24px}
+.big{font-size:clamp(52px,8.5vw,104px);font-weight:700;margin:4px 0 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;margin-left:.25em;letter-spacing:0;vertical-align:.9em;color:#2d5148}
+.rdate{font-size:clamp(18px,2vw,22px);font-weight:600;margin:0}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--deep);color:var(--lime);font-size:14px;font-weight:600;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.badge.alt{background:var(--coral);color:#fff}
+.rinfo{margin:auto 0 0;font-size:15px;color:#2d5148}
+.note{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#ffe5df;color:#5a160b;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.note[hidden]{display:none}
+.note button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #c9412b;background:#fff;color:#8a2412;font-weight:600;cursor:pointer}
+.ribbon{margin-top:22px}
+.rhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#cfe3dc;margin-bottom:6px}
+.key{display:flex;gap:14px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:none}
+svg text{font:13px Inter,system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h2{font-size:20px;margin:0 0 10px}
+.card p{margin:0 0 8px}
+.card .fig2{font-family:"Inter Tight",Inter,sans-serif;font-size:36px;font-weight:700;line-height:1.1;margin-bottom:8px;white-space:nowrap}
+.mute{color:var(--mute);font-size:14px}
+.copy{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.copy output{flex:1 1 320px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.copy button{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--band);color:#fff;font-weight:600;cursor:pointer}
+ul.dst{list-style:none;padding:0;margin:0}
+ul.dst li{margin-bottom:10px}
+ul.dst b{display:block}
+h1 .brand{display:block;font-size:.45em;font-weight:600;color:#cfe3dc;letter-spacing:0;margin-top:6px}
+.info{border-top:1px solid var(--line)}
+.info h2{font-size:clamp(22px,2.4vw,28px);margin:28px 0 10px}
+.info h2:first-child{margin-top:0}
+.pop{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.pop li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pop a{color:var(--ink);font-weight:600;text-decoration:none;display:block}
+.pop a:hover{text-decoration:underline}
+.pop a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pop span{color:var(--mute);font-size:14px}
+.steps{padding-left:1.3em;max-width:80ch}
+.steps li{margin-bottom:6px}
+.faq{max-width:80ch}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.faq p{margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:780px){.conv{grid-template-columns:minmax(0,1fr)}.swap{justify-self:center;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.swap{transition:transform .25s}.swap:active{transform:rotate(180deg)}}
+</style>
+</head>
+<body>
+<main>
+<section class="band top">
+ <div class="wrap">
+  <div class="head">
+   <h1>Time Zone Converter <span class="brand">TimeBridge</span></h1>
+   <p>Convert EST, PST, GMT or any world time to IST (India Standard Time) or any other zone instantly. Daylight saving is handled for the exact date you choose.</p>
+  </div>
+  <div class="conv">
+   <div class="pane from">
+    <div>
+     <label class="lbl" for="src">From time zone</label>
+     <select id="src"></select>
+    </div>
+    <div class="chips" id="chips" aria-label="Quick picks for the From zone"></div>
+    <div class="row">
+     <div>
+      <label class="lbl" for="date">Date</label>
+      <input type="date" id="date" min="1900-01-01" max="2099-12-31">
+     </div>
+    </div>
+    <div>
+     <span class="lbl" id="tl">Time</span>
+     <div class="time" role="group" aria-labelledby="tl">
+      <select id="hr" aria-label="Hour"></select><span class="colon">:</span>
+      <select id="mn" aria-label="Minute"></select>
+      <span class="seg"><button type="button" id="am" aria-pressed="true">AM</button><button type="button" id="pm" aria-pressed="false">PM</button></span>
+      <button type="button" class="btn" id="now">Now</button>
+     </div>
+    </div>
+    <p class="zinfo" id="sinfo"></p>
+   </div>
+   <button type="button" class="swap" id="swap" aria-label="Swap From and To zones" title="Swap zones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>
+   </button>
+   <div class="pane to" aria-live="polite">
+    <div>
+     <label class="lbl" for="dst">To time zone</label>
+     <select id="dst"></select>
+    </div>
+    <div>
+     <p class="big" id="rtime">--:--</p>
+     <p class="rdate"><span id="rdate"></span><span class="badge" id="rbadge"></span></p>
+    </div>
+    <p class="rinfo" id="rinfo"></p>
+   </div>
+  </div>
+  <div class="note" id="note" hidden></div>
+  <div class="ribbon">
+   <div class="rhead">
+    <span>Whole day at a glance. Drag the marker, or focus it and use arrow keys.</span>
+    <span class="key"><span><i style="background:#e6f5c8"></i>9 AM–6 PM</span><span><i style="background:#3b806e"></i>6–9 AM, 6–10 PM</span><span><i style="background:#01231e"></i>Night</span></span>
+   </div>
+   <div class="fig"><svg id="rib" tabindex="0" role="slider" aria-label="Time of day"></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="grid">
+   <div class="card">
+    <h2>Time difference</h2>
+    <div class="fig2" id="dfig"></div>
+    <p id="dtext"></p>
+    <p class="mute" id="drange"></p>
+   </div>
+   <div class="card">
+    <h2>Daylight saving</h2>
+    <ul class="dst" id="dstl"></ul>
+   </div>
+   <div class="card">
+    <h2>Shared work hours</h2>
+    <p class="mute">Where 9 AM–6 PM overlaps in both zones on this date.</p>
+    <div id="olap"></div>
+   </div>
+  </div>
+  <div class="copy">
+   <output id="ctext"></output>
+   <button type="button" id="cbtn">Copy</button>
+  </div>
+ </div>
+</section>
+
+<section class="band info">
+ <div class="wrap">
+  <h2>Popular time zone conversions</h2>
+  <p class="mute">Open a ready-made converter. Each link sets both zones; pick your date and time.</p>
+  <ul class="pop">
+   <li><a href="?from=America/New_York&amp;to=Asia/Kolkata">EST to IST</a> <span>New York to India</span></li>
+   <li><a href="?from=America/Los_Angeles&amp;to=Asia/Kolkata">PST to IST</a> <span>Los Angeles to India</span></li>
+   <li><a href="?from=America/Chicago&amp;to=Asia/Kolkata">CST to IST</a> <span>Chicago to India</span></li>
+   <li><a href="?from=America/Denver&amp;to=Asia/Kolkata">MST to IST</a> <span>Denver to India</span></li>
+   <li><a href="?from=Europe/London&amp;to=Asia/Kolkata">GMT / BST to IST</a> <span>London to India</span></li>
+   <li><a href="?from=UTC&amp;to=Asia/Kolkata">UTC to IST</a> <span>Coordinated Universal Time to India</span></li>
+   <li><a href="?from=Europe/Berlin&amp;to=Asia/Kolkata">CET to IST</a> <span>Central Europe to India</span></li>
+   <li><a href="?from=Australia/Sydney&amp;to=Asia/Kolkata">AEST to IST</a> <span>Sydney to India</span></li>
+   <li><a href="?from=Asia/Dubai&amp;to=Asia/Kolkata">GST to IST</a> <span>Dubai to India</span></li>
+   <li><a href="?from=Asia/Singapore&amp;to=Asia/Kolkata">SGT to IST</a> <span>Singapore to India</span></li>
+   <li><a href="?from=Asia/Kolkata&amp;to=America/New_York">IST to EST</a> <span>India to New York</span></li>
+   <li><a href="?from=Asia/Kolkata&amp;to=America/Los_Angeles">IST to PST</a> <span>India to Los Angeles</span></li>
+   <li><a href="?from=Asia/Kolkata&amp;to=Europe/London">IST to GMT</a> <span>India to London</span></li>
+   <li><a href="?from=America/Los_Angeles&amp;to=America/New_York">PST to EST</a> <span>Los Angeles to New York</span></li>
+   <li><a href="?from=America/New_York&amp;to=Europe/London">EST to GMT</a> <span>New York to London</span></li>
+   <li><a href="?from=Europe/London&amp;to=Australia/Sydney">GMT to AEST</a> <span>London to Sydney</span></li>
+  </ul>
+
+  <h2>How to convert time between time zones</h2>
+  <ol class="steps">
+   <li>Choose the <b>From</b> time zone: a city such as New York, or a quick pick like US Eastern.</li>
+   <li>Set the date and time, or press <b>Now</b> for the current time.</li>
+   <li>Choose the <b>To</b> time zone, for example India (IST). The converted time appears at once, marked if it falls on the next or previous day.</li>
+   <li>Check the time difference, the daylight-saving dates and the shared 9 AM–6 PM work hours, then copy the result into a meeting invite or chat.</li>
+  </ol>
+
+  <h2>Time zone FAQ</h2>
+  <div class="faq">
+   <details><summary>What is the time difference between EST and IST?</summary><p>India Standard Time (IST, UTC+05:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC−05:00). When New York is on daylight saving (EDT, UTC−04:00, roughly March to November), IST is 9 hours 30 minutes ahead. So 9:00 AM EST is 7:30 PM IST.</p></details>
+   <details><summary>What is the time difference between PST and IST?</summary><p>IST is 13 hours 30 minutes ahead of Pacific Standard Time (PST, UTC−08:00), and 12 hours 30 minutes ahead of Pacific Daylight Time (PDT, UTC−07:00). So 9:00 AM PST is 10:30 PM IST.</p></details>
+   <details><summary>What is the time difference between GMT and IST?</summary><p>IST is 5 hours 30 minutes ahead of GMT and UTC. When the UK is on British Summer Time (BST, UTC+01:00), IST is 4 hours 30 minutes ahead of London.</p></details>
+   <details><summary>Does India use daylight saving time?</summary><p>No. India stays on IST (UTC+05:30) all year, so the gap to countries that use daylight saving, such as the US, UK and Europe, changes by one hour twice a year. TimeBridge applies the right rule for the date you pick.</p></details>
+   <details><summary>How do I convert time between two time zones?</summary><p>Choose the From time zone, the date and the time, then choose the To time zone. TimeBridge shows the converted time, whether it falls on the next or previous day, the time difference and the daylight-saving rules for that exact date.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Times come from your browser's built-in IANA time-zone database (the same rules your operating system uses), so daylight-saving changes are applied for the exact date you pick. Nothing is sent anywhere; it all runs on your device.</p>
+  <p>Choosing a city such as New York follows its clocks all year (EST in winter, EDT in summer). If someone means a fixed offset all year, pick it from "Fixed offsets" at the bottom of the zone list.</p>
+ </div>
+</footer>
+
+<script>
+{
+// CORE START
+const fc = {};
+const F = (k, o) => fc[k] || (fc[k] = new Intl.DateTimeFormat(o.loc || 'en-US', o));
+const parts = (z, ms) => {
+  const o = {};
+  for (const p of F('p' + z, {timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric'}).formatToParts(new Date(ms))) o[p.type] = p.value;
+  return {y: +o.year, mo: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second};
+};
+// UTC offset in minutes at an instant
+const offset = (z, ms) => {
+  const p = parts(z, ms), base = ms - (((ms % 1000) + 1000) % 1000);
+  return Math.round((Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - base) / 6e4);
+};
+// Wall-clock time in zone -> list of matching instants (2 when clocks fall back, gap flag when clocks jump forward)
+const wallToUtc = (z, y, mo, d, h, mi) => {
+  const g = Date.UTC(y, mo - 1, d, h, mi), offs = [...new Set([offset(z, g - 864e5), offset(z, g), offset(z, g + 864e5)])], ok = [];
+  for (const o of offs) {
+    const t = g - o * 6e4, p = parts(z, t);
+    if (p.y === y && p.mo === mo && p.d === d && p.h === h && p.mi === mi && !ok.includes(t)) ok.push(t);
+  }
+  ok.sort((a, b) => a - b);
+  if (ok.length) return {ms: ok, gap: false};
+  return {ms: [g - offset(z, g - 864e5) * 6e4], gap: true};
+};
+const isDST = (z, ms) => {
+  const y = parts(z, ms).y, a = offset(z, Date.UTC(y, 0, 1)), b = offset(z, Date.UTC(y, 6, 1));
+  return a !== b && offset(z, ms) === Math.max(a, b);
+};
+const nextChange = (z, ms) => {
+  const o = offset(z, ms);
+  for (let i = 1; i <= 400; i++) {
+    const t = ms + i * 864e5;
+    if (offset(z, t) !== o) {
+      let lo = t - 864e5, hi = t;
+      while (hi - lo > 6e4) { const m = Math.floor((lo + hi) / 2 / 6e4) * 6e4; if (offset(z, m) === o) lo = m; else hi = m; }
+      return {at: hi, from: o, to: offset(z, hi)};
+    }
+  }
+  return null;
+};
+// CORE END
+
+const OVR = {'Asia/Kolkata': 'IST', 'Asia/Calcutta': 'IST'};
+const tzName = (z, ms, loc, style) => {
+  const p = F('n' + z + loc + style, {loc, timeZone: z, timeZoneName: style}).formatToParts(new Date(ms)).find(x => x.type === 'timeZoneName');
+  return p ? p.value : '';
+};
+const fmtOff = m => { const s = m < 0 ? '−' : '+', a = Math.abs(m); return 'UTC' + s + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0'); };
+const abbr = (z, ms) => {
+  if (OVR[z]) return OVR[z];
+  for (const loc of ['en-US', 'en-GB']) { const n = tzName(z, ms, loc, 'short'); if (n && !/^(GMT|UTC)[+\-−]/.test(n)) return n; }
+  return fmtOff(offset(z, ms)).replace(':00', '');
+};
+const fTime = (z, ms) => F('t' + z, {timeZone: z, hour: '2-digit', minute: '2-digit', hour12: true}).format(new Date(ms));
+const fDate = (z, ms) => F('d' + z, {loc: 'en-GB', timeZone: z, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}).format(new Date(ms));
+const dur = m => { m = Math.abs(m); const h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (h && r ? ' ' : '') + (r ? r + ' min' : '') || '0 h'; };
+const fix = {'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires'};
+const ok = z => { if (typeof z !== 'string' || !z) return false; try { new Intl.DateTimeFormat('en-US', {timeZone: z}); return true; } catch (e) { return false; } };
+const city = z => z.split('/').pop().replace(/_/g, ' ');
+const NICE = {'Asia/Kolkata': 'India', 'America/New_York': 'US Eastern · New York', 'America/Chicago': 'US Central · Chicago', 'America/Denver': 'US Mountain · Denver', 'America/Phoenix': 'Arizona · Phoenix (no DST)', 'America/Los_Angeles': 'US Pacific · Los Angeles', 'America/Toronto': 'Canada Eastern · Toronto', 'Europe/London': 'UK · London', 'Europe/Berlin': 'Central Europe · Berlin', 'Asia/Dubai': 'UAE · Dubai', 'Asia/Singapore': 'Singapore', 'Asia/Tokyo': 'Japan · Tokyo', 'Australia/Sydney': 'Australia Eastern · Sydney', 'UTC': 'UTC'};
+const POP = Object.keys(NICE);
+const CHIPS = [['America/New_York', 'US Eastern'], ['America/Chicago', 'US Central'], ['America/Los_Angeles', 'US Pacific'], ['Europe/London', 'London'], ['Asia/Dubai', 'Dubai'], ['Australia/Sydney', 'Sydney'], ['Asia/Kolkata', 'India']];
+
+let all = [];
+try { all = Intl.supportedValuesOf('timeZone'); } catch (e) { all = []; }
+all = [...new Set(all.map(z => fix[z] || z).concat(POP))].filter(z => z !== 'UTC' && z.includes('/') && ok(z)).sort();
+const now0 = Date.now();
+const lab = z => (NICE[z] || city(z)) + ' (' + fmtOff(offset(z, now0)) + ')';
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const regions = {};
+for (const z of all) { const r = z.split('/')[0]; (regions[r] = regions[r] || []).push(z); }
+let opts = '<optgroup label="Popular">' + POP.map(z => `<option value="${z}">${esc(lab(z))}</option>`).join('') + '</optgroup>';
+for (const r of Object.keys(regions).filter(r => r !== 'Etc')) opts += `<optgroup label="${esc(r)}">` + regions[r].map(z => `<option value="${esc(z)}">${esc(city(z) + ' (' + fmtOff(offset(z, now0)) + ')' + (z.split('/').length > 2 ? ' · ' + z.split('/')[1].replace(/_/g, ' ') : ''))}</option>`).join('') + '</optgroup>';
+const fixed = [];
+for (let h = -12; h <= 14; h++) if (h) fixed.push(['Etc/GMT' + (h > 0 ? '-' : '+') + Math.abs(h), h * 60]);
+opts += '<optgroup label="Fixed offsets (no daylight saving)">' + fixed.filter(f => ok(f[0])).map(f => `<option value="${f[0]}">Fixed ${fmtOff(f[1])}</option>`).join('') + '</optgroup>';
+
+const $ = id => document.getElementById(id);
+const src = $('src'), dst = $('dst'), date = $('date'), hr = $('hr'), mn = $('mn');
+src.innerHTML = opts; dst.innerHTML = opts;
+hr.innerHTML = Array.from({length: 12}, (_, i) => `<option value="${i + 1}">${String(i + 1).padStart(2, '0')}</option>`).join('');
+mn.innerHTML = Array.from({length: 60}, (_, i) => `<option value="${i}">${String(i).padStart(2, '0')}</option>`).join('');
+$('chips').innerHTML = CHIPS.map(c => `<button type="button" data-z="${c[0]}">${c[1]}</button>`).join('');
+
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const S = {src: 'America/New_York', dst: 'Asia/Kolkata', date: today(), h12: 2, mi: 0, pm: false, fold: 0};
+try { const v = JSON.parse(localStorage.getItem('timebridge') || '{}'); if (ok(v.src)) S.src = v.src; if (ok(v.dst)) S.dst = v.dst; } catch (e) {}
+// Links such as ?from=America/New_York&to=Asia/Kolkata&date=2026-12-08&time=14:30 open a ready-made conversion
+const QS = new URLSearchParams(location.search);
+{ const f = fix[QS.get('from')] || QS.get('from'), t = fix[QS.get('to')] || QS.get('to'), dq = QS.get('date'), tq = /^(\d{1,2}):(\d{2})$/.exec(QS.get('time') || '');
+  if (ok(f)) S.src = f; if (ok(t)) S.dst = t;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dq || '')) S.date = dq;
+  if (tq && +tq[1] < 24 && +tq[2] < 60) { S.h12 = +tq[1] % 12 || 12; S.pm = +tq[1] >= 12; S.mi = +tq[2]; } }
+const ensure = (sel, z) => { if (![...sel.options].some(o => o.value === z)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(z)}">${esc(city(z))}</option>`); sel.value = z; };
+
+const h24 = () => (S.h12 % 12) + (S.pm ? 12 : 0);
+const ymd = () => S.date.split('-').map(Number);
+let cur = 0, tl = null;
+
+const dayData = () => {
+  const [y, m, d] = ymd(), key = S.src + S.dst + S.date;
+  if (tl && tl.key === key) return tl;
+  const start = wallToUtc(S.src, y, m, d, 0, 0).ms[0], nx = new Date(Date.UTC(y, m - 1, d + 1));
+  const end = wallToUtc(S.src, nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate(), 0, 0).ms[0];
+  const step = 9e5, rows = [S.src, S.dst].map(z => ({z, cells: [], ticks: []}));
+  for (let t = start; t < end; t += step) for (const r of rows) {
+    const p = parts(r.z, t);
+    r.cells.push(p.h >= 9 && p.h < 18 ? 2 : p.h >= 6 && p.h < 22 ? 1 : 0);
+    if (p.mi === 0) r.ticks.push({t, h: p.h, wd: p.h === 0 ? F('w' + r.z, {timeZone: r.z, weekday: 'short'}).format(new Date(t)) : ''});
+  }
+  return tl = {key, start, end, step, rows};
+};
+
+const rib = $('rib');
+const hl = h => (h % 12 || 12) + (h < 12 ? 'a' : 'p');
+const draw = () => {
+  const D = dayData(), W = rib.clientWidth, H = rib.clientHeight;
+  if (!W) return;
+  const L = W < 520 ? 52 : 72, R = 10, pw = W - L - R, span = D.end - D.start, X = t => L + (t - D.start) / span * pw;
+  const rh = 36, y1 = 24, y2 = y1 + rh + 14, col = ['#01231e', '#3b806e', '#e6f5c8'];
+  const px = pw / (span / 36e5), every = px >= 34 ? 1 : px >= 18 ? 2 : px >= 11 ? 3 : 6;
+  let s = `<defs><clipPath id="c1"><rect x="${L}" y="${y1}" width="${pw}" height="${rh}" rx="8"/></clipPath><clipPath id="c2"><rect x="${L}" y="${y2}" width="${pw}" height="${rh}" rx="8"/></clipPath></defs>`;
+  D.rows.forEach((r, i) => {
+    const y = i ? y2 : y1;
+    s += `<g clip-path="url(#c${i + 1})">`;
+    let k = 0;
+    while (k < r.cells.length) { let j = k; while (j < r.cells.length && r.cells[j] === r.cells[k]) j++; s += `<rect x="${X(D.start + k * D.step)}" y="${y}" width="${X(D.start + j * D.step) - X(D.start + k * D.step) + .5}" height="${rh}" fill="${col[r.cells[k]]}"/>`; k = j; }
+    for (const t of r.ticks) s += `<line x1="${X(t.t)}" x2="${X(t.t)}" y1="${y}" y2="${y + rh}" stroke="${t.h === 0 ? '#ff6f59' : '#00463c'}" stroke-opacity="${t.h === 0 ? 1 : .35}" stroke-width="${t.h === 0 ? 2 : 1}"/>`;
+    s += '</g>';
+    s += `<text x="${L - 10}" y="${y + rh / 2 + 5}" text-anchor="end" fill="#fff" font-weight="600">${esc(abbr(r.z, cur))}</text>`;
+    for (const t of r.ticks) if (t.h % every === 0 || t.h === 0) {
+      const x = X(t.t);
+      if (x < L + 6 || x > W - R - 6) continue;
+      s += `<text x="${x}" y="${i ? y + rh + 17 : y - 8}" text-anchor="middle" fill="${t.h === 0 ? '#ffb3a6' : '#cfe3dc'}" font-weight="${t.h === 0 ? 600 : 400}">${t.h === 0 ? esc(t.wd) : hl(t.h)}</text>`;
+    }
+  });
+  const mx = X(Math.min(Math.max(cur, D.start), D.end));
+  s += `<line x1="${mx}" x2="${mx}" y1="${y1 - 4}" y2="${y2 + rh + 4}" stroke="#ff6f59" stroke-width="3"/><circle cx="${mx}" cy="${y1 + rh + 7}" r="9" fill="#ff6f59" stroke="#fff" stroke-width="2.5"/>`;
+  rib.innerHTML = s;
+  rib.setAttribute('aria-valuetext', fTime(S.src, cur) + ' ' + abbr(S.src, cur) + ', ' + fTime(S.dst, cur) + ' ' + abbr(S.dst, cur));
+};
+const ro = new ResizeObserver(draw);
+ro.observe(rib);
+
+const setFromInstant = t => {
+  const D = dayData();
+  t = Math.min(Math.max(t, D.start), D.end - 9e5);
+  const p = parts(S.src, t), q = Math.round(p.mi / 15) * 15;
+  let h = p.h, mi = q;
+  if (q === 60) { mi = 0; h = Math.min(h + 1, 23); if (h === 23 && p.h === 23) mi = 45; }
+  S.h12 = h % 12 || 12; S.pm = h >= 12; S.mi = mi;
+  const w = wallToUtc(S.src, ...ymd(), h, mi);
+  S.fold = w.ms.length > 1 && t >= w.ms[1] ? 1 : 0;
+  sync(); update();
+};
+const pt = e => { const r = rib.getBoundingClientRect(), D = dayData(), L = r.width < 520 ? 52 : 72; return D.start + (e.clientX - r.left - L) / (r.width - L - 10) * (D.end - D.start); };
+let dragging = false;
+rib.addEventListener('pointerdown', e => { dragging = true; rib.setPointerCapture(e.pointerId); setFromInstant(pt(e)); });
+rib.addEventListener('pointermove', e => { if (dragging) setFromInstant(pt(e)); });
+rib.addEventListener('pointerup', () => { dragging = false; });
+rib.addEventListener('pointercancel', () => { dragging = false; });
+rib.addEventListener('keydown', e => {
+  const k = {ArrowRight: 9e5, ArrowUp: 9e5, ArrowLeft: -9e5, ArrowDown: -9e5, PageUp: 36e5, PageDown: -36e5}[e.key];
+  if (k) { e.preventDefault(); setFromInstant(cur + k); }
+});
+
+const sync = () => {
+  ensure(src, S.src); ensure(dst, S.dst);
+  date.value = S.date; hr.value = S.h12; mn.value = S.mi;
+  $('am').setAttribute('aria-pressed', !S.pm); $('pm').setAttribute('aria-pressed', S.pm);
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.z === S.src);
+};
+
+const update = () => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(S.date)) return;
+  const [y, m, d] = ymd(), w = wallToUtc(S.src, y, m, d, h24(), S.mi);
+  if (S.fold >= w.ms.length) S.fold = 0;
+  cur = w.ms[S.fold];
+  const so = offset(S.src, cur), dO = offset(S.dst, cur), sa = abbr(S.src, cur), da = abbr(S.dst, cur);
+  const sp = parts(S.src, cur), dp = parts(S.dst, cur);
+  const dd = Math.round((Date.UTC(dp.y, dp.mo - 1, dp.d) - Date.UTC(sp.y, sp.mo - 1, sp.d)) / 864e5);
+  $('rtime').innerHTML = esc(fTime(S.dst, cur)) + `<small>${esc(da)}</small>`;
+  $('rdate').textContent = fDate(S.dst, cur);
+  const b = $('rbadge');
+  b.textContent = dd === 0 ? 'Same day' : dd === 1 ? 'Next day (+1)' : dd === -1 ? 'Previous day (−1)' : (dd > 0 ? '+' : '−') + Math.abs(dd) + ' days';
+  b.className = 'badge' + (dd ? ' alt' : '');
+  $('rinfo').textContent = tzName(S.dst, cur, 'en-US', 'long') + ' · ' + fmtOff(dO) + (isDST(S.dst, cur) ? ' · daylight saving' : '');
+  $('sinfo').textContent = sa + ' · ' + tzName(S.src, cur, 'en-US', 'long') + ' · ' + fmtOff(so) + (isDST(S.src, cur) ? ' · daylight saving' : '');
+
+  const note = $('note'), pad = n => String(n).padStart(2, '0'), typed = (S.h12 < 10 ? '0' : '') + S.h12 + ':' + pad(S.mi) + (S.pm ? ' PM' : ' AM');
+  if (w.gap) {
+    note.hidden = false;
+    note.innerHTML = `<span><b>${esc(typed)} doesn't exist</b> on ${esc(fDate(S.src, cur))} in ${esc(city(S.src))}: clocks jump forward for daylight saving. Showing the moment it becomes, ${esc(fTime(S.src, cur))} ${esc(sa)}.</span>`;
+  } else if (w.ms.length > 1) {
+    const other = w.ms[1 - S.fold];
+    note.hidden = false;
+    note.innerHTML = `<span><b>${esc(typed)} happens twice</b> on this date in ${esc(city(S.src))} because clocks go back. Showing the ${S.fold ? 'second' : 'first'} one (${esc(sa)}).</span><button type="button" id="fold">Use the ${S.fold ? 'first' : 'second'} (${esc(abbr(S.src, other))})</button>`;
+    $('fold').onclick = () => { S.fold = 1 - S.fold; update(); };
+  } else note.hidden = true;
+
+  const diff = dO - so;
+  $('dfig').textContent = diff === 0 ? 'Same time' : (diff > 0 ? '+' : '−') + dur(diff);
+  $('dtext').textContent = diff === 0 ? `${city(S.dst)} and ${city(S.src)} show the same time on this date.` : `${city(S.dst)} is ${dur(diff)} ${diff > 0 ? 'ahead of' : 'behind'} ${city(S.src)} on this date.`;
+  const ds = new Set();
+  for (let k = 0; k < 12; k++) { const t = Date.UTC(y, k, 15); ds.add(offset(S.dst, t) - offset(S.src, t)); }
+  const dl = [...ds].sort((a, b) => a - b);
+  $('drange').textContent = dl.length > 1 ? `During ${y} the gap changes with daylight saving: ${dl.map(v => (v < 0 ? '−' : '+') + dur(v)).join(' or ')}.` : `The gap stays the same all through ${y}.`;
+
+  $('dstl').innerHTML = [...new Set([S.src, S.dst])].map(z => {
+    const n = nextChange(z, cur), name = esc(NICE[z] ? NICE[z].split(' · ').pop() : city(z));
+    if (!n) return `<li><b>${name}</b>No daylight saving. Clocks stay on ${esc(abbr(z, cur))} all year.</li>`;
+    const fw = n.to > n.from, wall = F('u', {timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: true}).format(new Date(n.at + n.from * 6e4));
+    return `<li><b>${name}: ${isDST(z, cur) ? 'on daylight saving' : 'on standard time'} (${esc(abbr(z, cur))})</b>Clocks go ${fw ? 'forward' : 'back'} ${dur(n.to - n.from)} on ${esc(fDate(z, n.at))} at ${esc(wall)}, to ${esc(abbr(z, n.at + 6e4))}.</li>`;
+  }).join('');
+
+  const D = dayData(), runs = [];
+  D.rows[0].cells.forEach((c, i) => { if (c === 2 && D.rows[1].cells[i] === 2) { const t = D.start + i * D.step, l = runs[runs.length - 1]; if (l && l.b === t) l.b = t + D.step; else runs.push({a: t, b: t + D.step}); } });
+  $('olap').innerHTML = runs.length ? runs.map(r => `<p class="fig2" style="font-size:24px">${dur((r.b - r.a) / 6e4)}</p><p>${esc(fTime(S.src, r.a))} – ${esc(fTime(S.src, r.b))} ${esc(abbr(S.src, r.a))}<br>${esc(fTime(S.dst, r.a))} – ${esc(fTime(S.dst, r.b))} ${esc(abbr(S.dst, r.a))}</p>`).join('') : `<p class="fig2" style="font-size:24px">None</p><p>No overlap on this date. 9 AM in ${esc(city(S.src))} is ${esc(fTime(S.dst, wallToUtc(S.src, y, m, d, 9, 0).ms[0]))} in ${esc(city(S.dst))}.</p>`;
+
+  $('ctext').textContent = `${fDate(S.src, cur)}, ${fTime(S.src, cur)} ${sa} (${city(S.src)}) = ${fDate(S.dst, cur)}, ${fTime(S.dst, cur)} ${da} (${city(S.dst)})`;
+  try { localStorage.setItem('timebridge', JSON.stringify({src: S.src, dst: S.dst})); } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set('from', S.src); u.searchParams.set('to', S.dst); u.searchParams.delete('date'); u.searchParams.delete('time'); history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString().replace(/%2F/g, '/')); } catch (e) {}
+  draw();
+};
+
+src.addEventListener('change', () => { S.src = src.value; S.fold = 0; sync(); update(); });
+dst.addEventListener('change', () => { S.dst = dst.value; update(); });
+date.addEventListener('change', () => { if (date.value) { S.date = date.value; S.fold = 0; update(); } });
+hr.addEventListener('change', () => { S.h12 = +hr.value; S.fold = 0; update(); });
+mn.addEventListener('change', () => { S.mi = +mn.value; update(); });
+$('am').addEventListener('click', () => { S.pm = false; S.fold = 0; sync(); update(); });
+$('pm').addEventListener('click', () => { S.pm = true; S.fold = 0; sync(); update(); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.src = b.dataset.z; S.fold = 0; sync(); update(); } });
+$('swap').addEventListener('click', () => {
+  const p = parts(S.dst, cur);
+  [S.src, S.dst] = [S.dst, S.src];
+  S.date = p.y + '-' + String(p.mo).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
+  S.h12 = p.h % 12 || 12; S.pm = p.h >= 12; S.mi = p.mi; S.fold = 0;
+  const w = wallToUtc(S.src, p.y, p.mo, p.d, p.h, p.mi); if (w.ms.length > 1 && w.ms[1] === cur) S.fold = 1;
+  sync(); update();
+});
+$('now').addEventListener('click', () => {
+  const t = Date.now(), p = parts(S.src, t);
+  S.date = p.y + '-' + String(p.mo).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
+  S.h12 = p.h % 12 || 12; S.pm = p.h >= 12; S.mi = p.mi;
+  const w = wallToUtc(S.src, p.y, p.mo, p.d, p.h, p.mi); S.fold = w.ms.length > 1 && t >= w.ms[1] ? 1 : 0;
+  sync(); update();
+});
+$('cbtn').addEventListener('click', async () => {
+  const b = $('cbtn'), txt = $('ctext').textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('ctext')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press Ctrl+C'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+});
+
+sync(); update();
+}
+</script>
+</body>
+</html>
