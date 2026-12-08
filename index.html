@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time Zone Converter – EST, PST, GMT to IST & World Time | TimeBridge</title>
 <meta name="description" content="Free time zone converter. Convert EST, PST, CST, GMT, UTC and any world time to IST (India Standard Time) or any zone. Exact daylight saving, time difference and shared work hours.">
+<meta name="author" content="Krupal Panchal">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#00463c">
 <!-- Replace https://YOUR-DOMAIN.com/ with your real address in this file, robots.txt and sitemap.xml -->
@@ -20,7 +21,7 @@
 <meta name="twitter:description" content="Convert any time to India Standard Time or any time zone, with exact daylight saving.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"TimeBridge Time Zone Converter","url":"https://YOUR-DOMAIN.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert EST, PST, CST, GMT, UTC and any world time zone to IST (India Standard Time) or any other zone, with exact daylight saving, time difference and shared work hours.","featureList":["Convert any time zone to any time zone","EST, PST, CST, GMT and UTC to IST","Exact daylight saving for any date","Time difference between two cities","Shared 9 AM to 6 PM work hours","24-hour day and night timeline"]},
+{"@type":"WebApplication","name":"TimeBridge Time Zone Converter","author":{"@type":"Person","name":"Krupal Panchal","url":"https://krupalpanchal.in/"},"url":"https://YOUR-DOMAIN.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert EST, PST, CST, GMT, UTC and any world time zone to IST (India Standard Time) or any other zone, with exact daylight saving, time difference and shared work hours.","featureList":["Convert any time zone to any time zone","EST, PST, CST, GMT and UTC to IST","Exact daylight saving for any date","Time difference between two cities","Shared 9 AM to 6 PM work hours","24-hour day and night timeline"]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the time difference between EST and IST?","acceptedAnswer":{"@type":"Answer","text":"India Standard Time (IST, UTC+05:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC−05:00). When New York is on daylight saving (EDT, UTC−04:00, roughly March to November), IST is 9 hours 30 minutes ahead."}},
 {"@type":"Question","name":"What is the time difference between PST and IST?","acceptedAnswer":{"@type":"Answer","text":"IST is 13 hours 30 minutes ahead of Pacific Standard Time (PST, UTC−08:00), and 12 hours 30 minutes ahead of Pacific Daylight Time (PDT, UTC−07:00)."}},
@@ -133,6 +134,17 @@ h1 .brand{display:block;font-size:.45em;font-weight:600;color:#cfe3dc;letter-spa
 .faq p{margin:8px 0 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
+.credit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.credit p{margin:0}
+.made{font-size:15px;color:var(--ink)}
+.made a{text-decoration:none;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;background:linear-gradient(90deg,var(--band),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .made a{background-image:linear-gradient(90deg,#e6f5c8,var(--coral))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .made a{background-image:linear-gradient(90deg,#e6f5c8,var(--coral))}}
+.made a:hover{text-decoration:underline;text-decoration-color:var(--coral)}
+.made a:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+.heart{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.heart{animation:beat 1.4s ease-in-out infinite}}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%,35%{transform:scale(1.25)}25%{transform:scale(1.05)}}
 @media(max-width:780px){.conv{grid-template-columns:minmax(0,1fr)}.swap{justify-self:center;transform:rotate(90deg)}}
 @media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.swap{transition:transform .25s}.swap:active{transform:rotate(180deg)}}
 </style>
@@ -268,6 +280,10 @@ footer p{margin:0 0 6px;max-width:80ch}
  <div class="wrap">
   <p>Times come from your browser's built-in IANA time-zone database (the same rules your operating system uses), so daylight-saving changes are applied for the exact date you pick. Nothing is sent anywhere; it all runs on your device.</p>
   <p>Choosing a city such as New York follows its clocks all year (EST in winter, EDT in summer). If someone means a fixed offset all year, pick it from "Fixed offsets" at the bottom of the zone list.</p>
+  <div class="credit">
+   <p>&copy; <span id="yr">2026</span> TimeBridge. All rights reserved.</p>
+   <p class="made">Crafted with <span class="heart" role="img" aria-label="love">&#10084;&#65039;</span> by <a href="https://krupalpanchal.in/" target="_blank" rel="author noopener">Krupal Panchal</a></p>
+  </div>
  </div>
 </footer>
 
@@ -529,6 +545,7 @@ $('cbtn').addEventListener('click', async () => {
 });
 
 sync(); update();
+$('yr').textContent = new Date().getFullYear();
 }
 </script>
 </body>
